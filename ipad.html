@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>iPad App Demo</title>
+
+<style>
+    body {
+        background: #f3f3f3;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+    }
+
+    .ipad {
+        width: 900px;
+        height: 600px;
+        background: #111;
+        border-radius: 35px;
+        padding: 35px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        position: relative;
+    }
+
+    .screen {
+        background: white;
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* 앱 아이콘 그리드 */
+    .app-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        padding: 60px;
+        text-align: center;
+    }
+
+    .app {
+        cursor: pointer;
+    }
+
+    .app img {
+        width: 100px;
+        height: 100px;
+        border-radius: 22px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .app-label {
+        margin-top: 12px;
+        font-size: 18px;
+    }
+
+    /* 앱 화면들 */
+    .app-screen {
+        display: none;
+        width: 100%;
+        height: 100%;
+        background: white;
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 40px;
+        overflow: auto;
+    }
+
+    /* 헤더 */
+    .header {
+        font-size: 26px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    /* 뒤로가기 버튼 */
+    .back-btn {
+        font-size: 17px;
+        margin-bottom: 30px;
+        display: inline-block;
+        background: #eee;
+        padding: 8px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    /* 갤러리 예시 */
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .gallery img {
+        width: 100%;
+        border-radius: 14px;
+    }
+
+    /* 음악 앱 */
+    .music-box {
+        text-align: center;
+    }
+
+    .album {
+        width: 250px;
+        border-radius: 18px;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    .song-title {
+        margin-top: 20px;
+        font-size: 22px;
+    }
+
+    .play-btn {
+        margin-top: 30px;
+        font-size: 18px;
+        background: #111;
+        color: white;
+        padding: 14px 28px;
+        border-radius: 14px;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    /* 디데이 앱 */
+    .d-day {
+        font-size: 32px;
+        font-weight: 600;
+        margin: 40px 0;
+    }
+
+    /* 동영상 앱 */
+    .video-box {
+        width: 100%;
+        height: 320px;
+        background: #ddd;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: #666;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="ipad">
+    <div class="screen">
+
+        <!-- 홈 화면 -->
+        <div id="home" style="width:100%; height:100%;">
+            <div class="app-grid">
+
+                <div class="app" onclick="openApp('gallery')">
+                    <img src="https://i.imgur.com/4ZQZ4bN.png" />
+                    <div class="app-label">갤러리</div>
+                </div>
+
+                <div class="app" onclick="openApp('music')">
+                    <img src="https://i.imgur.com/1kNOQ3r.png" />
+                    <div class="app-label">음악</div>
+                </div>
+
+                <div class="app" onclick="openApp('dday')">
+                    <img src="https://i.imgur.com/l63Im7G.png" />
+                    <div class="app-label">D-Day</div>
+                </div>
+
+                <div class="app" onclick="openApp('video')">
+                    <img src="https://i.imgur.com/JOyWLRm.png" />
+                    <div class="app-label">동영상</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 갤러리 화면 -->
+        <div id="gallery" class="app-screen">
+            <div class="back-btn" onclick="goHome()">← 홈으로</div>
+            <div class="header">갤러리</div>
+            <div class="gallery">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" />
+                <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" />
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" />
+                <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" />
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" />
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" />
+            </div>
+        </div>
+
+        <!-- 음악 화면 -->
+        <div id="music" class="app-screen">
+            <div class="back-btn" onclick="goHome()">← 홈으로</div>
+            <div class="header">음악</div>
+
+            <div class="music-box">
+                <img class="album" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4" />
+                <div class="song-title">예시 노래 제목</div>
+                <div class="play-btn">▶ 재생</div>
+            </div>
+        </div>
+
+        <!-- 디데이 화면 -->
+        <div id="dday" class="app-screen">
+            <div class="back-btn" onclick="goHome()">← 홈으로</div>
+            <div class="header">D-Day</div>
+            <div class="d-day">D-23</div>
+        </div>
+
+        <!-- 동영상 화면 -->
+        <div id="video" class="app-screen">
+            <div class="back-btn" onclick="goHome()">← 홈으로</div>
+            <div class="header">동영상</div>
+            <div class="video-box">▶ Video Player</div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function openApp(id) {
+    document.querySelector("#home").style.display = "none";
+    document.querySelectorAll(".app-screen").forEach(s => s.style.display = "none");
+    document.querySelector("#" + id).style.display = "block";
+}
+
+function goHome() {
+    document.querySelectorAll(".app-screen").forEach(s => s.style.display = "none");
+    document.querySelector("#home").style.display = "block";
+}
+</script>
+
+</body>
+</html>
